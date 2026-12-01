@@ -1,0 +1,28 @@
+# 构建产物
+build/
+dist/
+*.app
+*.dmg
+*.zip
+
+# Xcode
+DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+
+# macOS
+.DS_Store
+._*
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 本地工具数据
+.workbuddy/
+
+# 签名证书（不要提交私钥）
+*.p12
+*.cer
+*.certSigningRequest
