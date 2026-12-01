@@ -4,6 +4,8 @@
 
 > 系统自带的 ⌘X 在访达里其实是「复制」，剪完再粘贴，原文件还在。这个工具把它变成真正的移动。
 
+**两个平台都托管了：** [Gitee](https://gitee.com/mrpu2020/cutpaste) ｜ [GitHub](https://github.com/davey2026ch/cutpaste)
+
 ![平台](https://img.shields.io/badge/macOS-13%2B-blue) ![架构](https://img.shields.io/badge/arm64-Apple%20Silicon-black) ![语言](https://img.shields.io/badge/Swift-5-orange)
 
 ---
