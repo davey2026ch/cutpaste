@@ -4,20 +4,17 @@
 
 > 系统自带的 ⌘X 在访达里其实是「复制」，剪完再粘贴，原文件还在。这个工具把它变成真正的移动。
 
-![平台](https://img.shields.io/badge/macOS-13%2B-blue) ![架构](https://img.shields.io/badge/arm64%20%7C%20x86__64-lightgrey) ![语言](https://img.shields.io/badge/Swift-5-orange)
+![平台](https://img.shields.io/badge/macOS-13%2B-blue) ![架构](https://img.shields.io/badge/arm64-Apple%20Silicon-black) ![语言](https://img.shields.io/badge/Swift-5-orange)
 
 ---
 
 ## 一、下载与安装
 
-到 [Releases](../../releases) 页面，按你的 Mac 芯片选一个：
+到 [Releases](../../releases) 页面下载：
 
-| 你的 Mac | 下载哪个 |
-|---|---|
-| Apple 芯片（M1 / M2 / M3 / M4 等） | `剪切增强-1.0.0-AppleSilicon.dmg` |
-| Intel 芯片 | `剪切增强-1.0.0-Intel.dmg` |
+**`剪切增强-1.0.0.dmg`**（适用于 Apple 芯片：M1 / M2 / M3 / M4 等）
 
-怎么确认自己的芯片：左上角  → 关于本机 → 看「芯片」那一行。写着 Apple M 系列就是 Apple 芯片，写着 Intel 就是 Intel。
+> 暂不提供 Intel 版本。确认自己的芯片：左上角  → 关于本机 → 看「芯片」那一行。
 
 **安装步骤**
 
@@ -167,14 +164,11 @@ defaults read pbs        # 看 FinderActive 那一段，只列出了上面两类
 需要 Xcode Command Line Tools。
 
 ```bash
-# Apple 芯片
-./scripts/build.sh --sign --arch arm64
+# 编译并签名（Apple 芯片）
+./scripts/build.sh --sign
 
-# Intel
-./scripts/build.sh --sign --arch x86_64
-
-# 两个架构都打（生成两个独立 dmg）
-./scripts/package-arch.sh
+# 打包成 dmg + zip
+./scripts/package.sh
 
 # 安装到 /Applications 并启动
 ./scripts/install.sh
@@ -239,6 +233,7 @@ Sources/CutPaste/
 2. **首次安装需授权一次**，之后更新不需要
 3. **未做苹果公证**，首次打开需右键 → 打开
 4. 待剪切标记是**访达标签**（橙色色条），不是让图标变淡——访达的图标元素没有透明度属性，这条路走不通
+5. **仅提供 Apple 芯片版本**，暂无 Intel（x86_64）构建
 
 ---
 
