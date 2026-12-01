@@ -13,60 +13,22 @@ BIN_NAME="CutPaste"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-# 支持的架构：arm64（Apple 芯片）+ x86_64（Intel）
-# 用法：
-#   ./scripts/build.sh --sign            编译当前机器架构（默认 arm64 或本机）
-#   ./scripts/build.sh --sign --arch all 同时编译两个架构并合并成通用二进制
-ARCH="native"
+# 只编译 Apple 芯片（arm64）版本。
+# 用法：./scripts/build.sh [--sign]
 SIGN=0
 for arg in "$@"; do
   case "$arg" in
     --sign) SIGN=1 ;;
-    --arch) shift ;;
-    all) ARCH="all" ;;
-    arm64) ARCH="arm64" ;;
-    x86_64) ARCH="x86_64" ;;
   esac
-done
-# 重新解析 --arch 的值
-prev=""
-for arg in "$@"; do
-  if [ "$prev" = "--arch" ]; then ARCH="$arg"; fi
-  prev="$arg"
 done
 
 SRC=("$ROOT"/Sources/CutPaste/*.swift)
 BIN="$APP/Contents/MacOS/$BIN_NAME"
 
-build_arch() {
-  local arch="$1"
-  local out="$2"
-  echo "==> 编译 $arch"
-  swiftc -swift-version 5 -O \
-    -target "$arch-apple-macos13.0" \
-    -o "$out" "${SRC[@]}"
-}
-
-case "$ARCH" in
-  all)
-    TMP1="$(mktemp -d)/CutPaste-arm64"
-    TMP2="$(mktemp -d)/CutPaste-x86_64"
-    build_arch arm64 "$TMP1"
-    build_arch x86_64 "$TMP2"
-    echo "==> 合并为通用二进制"
-    lipo -create -output "$BIN" "$TMP1" "$TMP2"
-    lipo -archs "$BIN" | sed 's/^/    架构: /'
-    ;;
-  arm64|x86_64)
-    build_arch "$ARCH" "$BIN"
-    ;;
-  *)
-    case "$(uname -m)" in
-      arm64) build_arch arm64 "$BIN" ;;
-      *) build_arch x86_64 "$BIN" ;;
-    esac
-    ;;
-esac
+echo "==> 编译 arm64"
+swiftc -swift-version 5 -O \
+  -target arm64-apple-macos13.0 \
+  -o "$BIN" "${SRC[@]}"
 
 echo "==> 写 Info.plist"
 cat > "$APP/Contents/Info.plist" <<PLIST
